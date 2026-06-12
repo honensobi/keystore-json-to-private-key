@@ -1,0 +1,17 @@
+{
+  "name": "keystorejson",
+  "version": "1.0.0",
+  "description": "Decrypt geth and Ethereum keystore JSON files and re-encrypt them with configurable scrypt or PBKDF2 parameters.",
+  "type": "module",
+  "bin": {
+    "keystore-json-to": "src/cli/main.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "check": "node --experimental-strip-types --check src/cli/main.ts"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
