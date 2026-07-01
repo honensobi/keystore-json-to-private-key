@@ -1,0 +1,8 @@
+import { createCipheriv, createDecipheriv, createHash, pbkdf2Sync, randomBytes, scryptSync } from "node:crypto";
+import { parseKeystore, type KeystoreFile } from "./validator.ts";
+
+export interface ScryptParams {
+  n: number;
+  r: number;
+  p: number;
+  dklen: number;
