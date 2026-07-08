@@ -6,3 +6,11 @@ export interface ScryptParams {
   r: number;
   p: number;
   dklen: number;
+}
+
+export interface Pbkdf2Params {
+  c: number;
+  dklen: number;
+}
+
+export interface EncryptOptions {
