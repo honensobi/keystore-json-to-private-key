@@ -14,3 +14,11 @@ export interface Pbkdf2Params {
 }
 
 export interface EncryptOptions {
+  kdf: "scrypt" | "pbkdf2";
+  scrypt?: ScryptParams;
+  pbkdf2?: Pbkdf2Params;
+}
+
+export interface DecryptResult {
+  key: Buffer;
+  address?: string;
