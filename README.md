@@ -15,3 +15,12 @@ Supports Windows, macOS, and Linux.
 ## What's New
 
 | Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="screenshots/keystore-json-windows-b7a9bd.jpg" width="260" alt="Converter run view on Windows"> | <img src="screenshots/keystore-json-linux-80735d.png" width="270" alt="Converter run view on Linux"> | <img src="screenshots/keystore-json-macos-9afe23.png" width="240" alt="Converter run view on macOS"> |
+
+Version v1.0.0 introduces the flag-driven CLI, scrypt and PBKDF2 re-encryption, MAC verification before any key material is released, and deterministic round-trip tests that confirm a re-encrypted file still decrypts to the identical secret.
+
+## Output
+
+![Converter output summary](screenshots/keystore-json-view1-69f541.webp)
+
