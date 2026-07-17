@@ -6,3 +6,11 @@ import {
   encryptKeystore,
   exportRawKey,
   KeystoreCryptoError,
+} from "../src/core/processor.ts";
+import { KeystoreValidationError, parseKeystore } from "../src/core/validator.ts";
+
+function sampleKey(): Buffer {
+  const digest = createHash("sha256").update("keystore-json-fixture").digest();
+  return Buffer.from(digest);
+}
+
