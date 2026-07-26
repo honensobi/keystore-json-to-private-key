@@ -14,3 +14,11 @@ function sampleKey(): Buffer {
   return Buffer.from(digest);
 }
 
+test("scrypt keystore round-trips and exports the original key", () => {
+  const key = sampleKey();
+  const document = encryptKeystore(
+    key,
+    "alpha-passphrase",
+    { kdf: "scrypt", scrypt: { n: 1024, r: 8, p: 1, dklen: 32 } },
+    "ab12cd34",
+  );
