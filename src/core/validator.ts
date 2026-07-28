@@ -15,3 +15,12 @@ export interface KeystoreFile {
 }
 
 const SUPPORTED_CIPHERS = new Set(["aes-128-ctr"]);
+const SUPPORTED_KDFS = new Set(["scrypt", "pbkdf2"]);
+
+export class KeystoreValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "KeystoreValidationError";
+  }
+}
+
