@@ -24,3 +24,12 @@ Version v1.0.0 introduces the flag-driven CLI, scrypt and PBKDF2 re-encryption, 
 
 ![Converter output summary](screenshots/keystore-json-view1-69f541.webp)
 
+The converter prints the raw key as lowercase hex on standard output and, when asked, writes a version 3 keystore document with a fresh salt, IV, and MAC. Passphrase input can be piped from standard input so it never appears in shell history, and every run reports the cipher parameters it used.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## Build from Source
+
+```
