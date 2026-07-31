@@ -24,3 +24,11 @@ export class KeystoreValidationError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function requireHex(value: unknown, field: string): string {
+  if (typeof value !== "string" || value.length === 0 || value.length % 2 !== 0) {
+    throw new KeystoreValidationError(`${field} must be an even-length hex string`);
+  }
