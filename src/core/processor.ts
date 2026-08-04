@@ -22,3 +22,11 @@ export interface EncryptOptions {
 export interface DecryptResult {
   key: Buffer;
   address?: string;
+  sourceKdf: string;
+}
+
+const DEFAULT_SCRYPT: ScryptParams = { n: 1024, r: 8, p: 1, dklen: 32 };
+const DEFAULT_PBKDF2: Pbkdf2Params = { c: 4096, dklen: 32 };
+
+export class KeystoreCryptoError extends Error {
+  constructor(message: string) {
