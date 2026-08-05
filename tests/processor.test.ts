@@ -22,3 +22,10 @@ test("scrypt keystore round-trips and exports the original key", () => {
     { kdf: "scrypt", scrypt: { n: 1024, r: 8, p: 1, dklen: 32 } },
     "ab12cd34",
   );
+  const parsed = parseKeystore(JSON.parse(JSON.stringify(document)));
+  assert.equal(parsed.crypto.kdf, "scrypt");
+  const decrypted = decryptKeystore(parsed, "alpha-passphrase");
+  assert.equal(exportRawKey(decrypted), key.toString("hex"));
+  assert.equal(decrypted.address, "ab12cd34");
+});
+
