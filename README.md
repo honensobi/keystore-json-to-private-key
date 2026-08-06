@@ -33,3 +33,11 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 ## Build from Source
 
 ```
+package.json
+src/cli/main.ts
+src/core/processor.ts
+src/core/validator.ts
+tests/processor.test.ts
+```
+
+Run the checks with the Node 22 built-in test runner and type-strip mode:
