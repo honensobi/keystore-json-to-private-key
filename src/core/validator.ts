@@ -32,3 +32,11 @@ function requireHex(value: unknown, field: string): string {
   if (typeof value !== "string" || value.length === 0 || value.length % 2 !== 0) {
     throw new KeystoreValidationError(`${field} must be an even-length hex string`);
   }
+  if (!/^[0-9a-fA-F]+$/.test(value)) {
+    throw new KeystoreValidationError(`${field} contains non-hex characters`);
+  }
+  return value.toLowerCase();
+}
+
+function requirePositiveInt(value: unknown, field: string): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value <= 0) {
