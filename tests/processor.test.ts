@@ -29,3 +29,11 @@ test("scrypt keystore round-trips and exports the original key", () => {
   assert.equal(decrypted.address, "ab12cd34");
 });
 
+test("pbkdf2 keystore rejects a wrong passphrase and invalid documents", () => {
+  const key = sampleKey();
+  const document = encryptKeystore(key, "beta-passphrase", {
+    kdf: "pbkdf2",
+    pbkdf2: { c: 2048, dklen: 32 },
+  });
+  assert.equal(document.crypto.kdf, "pbkdf2");
+  assert.throws(
