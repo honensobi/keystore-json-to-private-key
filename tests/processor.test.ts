@@ -37,3 +37,11 @@ test("pbkdf2 keystore rejects a wrong passphrase and invalid documents", () => {
   });
   assert.equal(document.crypto.kdf, "pbkdf2");
   assert.throws(
+    () => decryptKeystore(document, "wrong-passphrase"),
+    (error: unknown) => error instanceof KeystoreCryptoError,
+  );
+  assert.throws(
+    () => parseKeystore({ version: 2, id: "x", crypto: {} }),
+    (error: unknown) => error instanceof KeystoreValidationError,
+  );
+});
