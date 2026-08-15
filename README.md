@@ -41,3 +41,12 @@ tests/processor.test.ts
 ```
 
 Run the checks with the Node 22 built-in test runner and type-strip mode:
+
+```
+node --experimental-strip-types --check src/cli/main.ts
+node --experimental-strip-types --test
+```
+
+## License
+
+Released under the [MIT](LICENSE) license.
