@@ -40,3 +40,12 @@ function requireHex(value: unknown, field: string): string {
 
 function requirePositiveInt(value: unknown, field: string): number {
   if (typeof value !== "number" || !Number.isInteger(value) || value <= 0) {
+    throw new KeystoreValidationError(`${field} must be a positive integer`);
+  }
+  return value;
+}
+
+export function parseKeystore(raw: unknown): KeystoreFile {
+  if (!isRecord(raw)) {
+    throw new KeystoreValidationError("keystore document must be a JSON object");
+  }
