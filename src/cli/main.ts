@@ -15,3 +15,11 @@ interface CliFlags {
   password: string;
   output?: string;
   rawKey: boolean;
+  reencrypt: boolean;
+  newPassword?: string;
+  kdf: "scrypt" | "pbkdf2";
+  scryptN: number;
+  scryptR: number;
+  scryptP: number;
+  pbkdf2C: number;
+  help: boolean;
