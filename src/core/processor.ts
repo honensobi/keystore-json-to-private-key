@@ -30,3 +30,12 @@ const DEFAULT_PBKDF2: Pbkdf2Params = { c: 4096, dklen: 32 };
 
 export class KeystoreCryptoError extends Error {
   constructor(message: string) {
+    super(message);
+    this.name = "KeystoreCryptoError";
+  }
+}
+
+function deriveKey(kdf: string, kdfparams: Record<string, unknown>, password: Buffer): Buffer {
+  const salt = Buffer.from(String(kdfparams.salt), "hex");
+  const dklen = Number(kdfparams.dklen);
+  if (kdf === "scrypt") {
