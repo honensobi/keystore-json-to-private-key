@@ -49,3 +49,12 @@ export function parseKeystore(raw: unknown): KeystoreFile {
   if (!isRecord(raw)) {
     throw new KeystoreValidationError("keystore document must be a JSON object");
   }
+  if (raw.version !== 3) {
+    throw new KeystoreValidationError("only keystore version 3 is supported");
+  }
+  if (typeof raw.id !== "string" || raw.id.length === 0) {
+    throw new KeystoreValidationError("keystore id must be a non-empty string");
+  }
+  const cryptoBlock = raw.crypto ?? raw.Crypto;
+  if (!isRecord(cryptoBlock)) {
+    throw new KeystoreValidationError("keystore crypto section is missing");
