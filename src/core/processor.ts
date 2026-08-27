@@ -39,3 +39,11 @@ function deriveKey(kdf: string, kdfparams: Record<string, unknown>, password: Bu
   const salt = Buffer.from(String(kdfparams.salt), "hex");
   const dklen = Number(kdfparams.dklen);
   if (kdf === "scrypt") {
+    return scryptSync(password, salt, dklen, {
+      n: Number(kdfparams.n),
+      r: Number(kdfparams.r),
+      p: Number(kdfparams.p),
+      maxmem: 256 * 1024 * 1024,
+    });
+  }
+  return pbkdf2Sync(password, salt, Number(kdfparams.c), dklen, "sha256");
