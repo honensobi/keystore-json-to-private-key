@@ -23,3 +23,11 @@ interface CliFlags {
   scryptP: number;
   pbkdf2C: number;
   help: boolean;
+}
+
+const USAGE = [
+  "keystore-json-to [options]",
+  "",
+  "  --input <file>          keystore JSON file to decrypt (required)",
+  "  --password <value>      password for the input keystore (required)",
+  "  --raw-key               print the raw private key as hex",
