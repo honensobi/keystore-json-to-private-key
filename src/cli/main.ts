@@ -40,3 +40,11 @@ const USAGE = [
   "  --scrypt-p <int>        scrypt parallelization (default 1)",
   "  --pbkdf2-c <int>        pbkdf2 iteration count (default 4096)",
   "  --help                  show this message",
+].join("\n");
+
+function parseInteger(value: string, flag: string): number {
+  const parsed = Number.parseInt(value, 10);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`${flag} expects a positive integer`);
+  }
+  return parsed;
