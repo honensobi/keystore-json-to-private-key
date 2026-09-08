@@ -47,3 +47,11 @@ function deriveKey(kdf: string, kdfparams: Record<string, unknown>, password: Bu
     });
   }
   return pbkdf2Sync(password, salt, Number(kdfparams.c), dklen, "sha256");
+}
+
+function computeMac(derived: Buffer, ciphertext: Buffer): Buffer {
+  const macInput = Buffer.concat([derived.subarray(16, 32), ciphertext]);
+  return createHash("sha256").update(macInput).digest();
+}
+
+export function decryptKeystore(raw: unknown, password: string): DecryptResult {
