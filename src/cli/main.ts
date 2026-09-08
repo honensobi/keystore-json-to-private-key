@@ -48,3 +48,12 @@ function parseInteger(value: string, flag: string): number {
     throw new Error(`${flag} expects a positive integer`);
   }
   return parsed;
+}
+
+function parseFlags(argv: string[]): CliFlags {
+  const flags: CliFlags = {
+    input: "",
+    password: "",
+    rawKey: false,
+    reencrypt: false,
+    kdf: "scrypt",
