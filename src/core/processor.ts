@@ -55,3 +55,11 @@ function computeMac(derived: Buffer, ciphertext: Buffer): Buffer {
 }
 
 export function decryptKeystore(raw: unknown, password: string): DecryptResult {
+  const keystore = parseKeystore(raw);
+  const passwordBytes = Buffer.from(password, "utf8");
+  const derived = deriveKey(keystore.crypto.kdf, keystore.crypto.kdfparams, passwordBytes);
+  const ciphertext = Buffer.from(keystore.crypto.ciphertext, "hex");
+  const expectedMac = Buffer.from(keystore.crypto.mac, "hex");
+  const actualMac = computeMac(derived, ciphertext);
+  if (!actualMac.equals(expectedMac)) {
+    throw new KeystoreCryptoError("password does not match keystore MAC");
