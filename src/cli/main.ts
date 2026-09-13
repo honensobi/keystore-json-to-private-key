@@ -57,3 +57,11 @@ function parseFlags(argv: string[]): CliFlags {
     rawKey: false,
     reencrypt: false,
     kdf: "scrypt",
+    scryptN: 1024,
+    scryptR: 8,
+    scryptP: 1,
+    pbkdf2C: 4096,
+    help: false,
+  };
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
