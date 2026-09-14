@@ -65,3 +65,11 @@ function parseFlags(argv: string[]): CliFlags {
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
+    const next = (): string => {
+      index += 1;
+      if (index >= argv.length) {
+        throw new Error(`${arg} requires a value`);
+      }
+      return argv[index];
+    };
+    switch (arg) {
