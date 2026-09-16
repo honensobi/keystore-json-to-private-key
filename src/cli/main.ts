@@ -73,3 +73,12 @@ function parseFlags(argv: string[]): CliFlags {
       return argv[index];
     };
     switch (arg) {
+      case "--input":
+        flags.input = next();
+        break;
+      case "--password":
+        flags.password = next();
+        break;
+      case "--output":
+        flags.output = next();
+        break;
