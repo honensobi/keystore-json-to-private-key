@@ -82,3 +82,11 @@ function parseFlags(argv: string[]): CliFlags {
       case "--output":
         flags.output = next();
         break;
+      case "--new-password":
+        flags.newPassword = next();
+        break;
+      case "--raw-key":
+        flags.rawKey = true;
+        break;
+      case "--reencrypt":
+        flags.reencrypt = true;
