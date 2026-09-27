@@ -90,3 +90,11 @@ function parseFlags(argv: string[]): CliFlags {
         break;
       case "--reencrypt":
         flags.reencrypt = true;
+        break;
+      case "--kdf": {
+        const value = next();
+        if (value !== "scrypt" && value !== "pbkdf2") {
+          throw new Error("--kdf must be scrypt or pbkdf2");
+        }
+        flags.kdf = value;
+        break;
