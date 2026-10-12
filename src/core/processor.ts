@@ -63,3 +63,11 @@ export function decryptKeystore(raw: unknown, password: string): DecryptResult {
   const actualMac = computeMac(derived, ciphertext);
   if (!actualMac.equals(expectedMac)) {
     throw new KeystoreCryptoError("password does not match keystore MAC");
+  }
+  const iv = Buffer.from(keystore.crypto.cipherparams.iv, "hex");
+  const decipher = createDecipheriv("aes-128-ctr", derived.subarray(0, 16), iv);
+  const key = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+  if (key.length !== 32) {
+    throw new KeystoreCryptoError("decrypted key material has unexpected length");
+  }
+  return { key, address: keystore.address, sourceKdf: keystore.crypto.kdf };
