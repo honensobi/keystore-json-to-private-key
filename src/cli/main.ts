@@ -98,3 +98,12 @@ function parseFlags(argv: string[]): CliFlags {
         }
         flags.kdf = value;
         break;
+      }
+      case "--scrypt-n":
+        flags.scryptN = parseInteger(next(), "--scrypt-n");
+        break;
+      case "--scrypt-r":
+        flags.scryptR = parseInteger(next(), "--scrypt-r");
+        break;
+      case "--scrypt-p":
+        flags.scryptP = parseInteger(next(), "--scrypt-p");
