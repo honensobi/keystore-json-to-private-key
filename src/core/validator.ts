@@ -66,3 +66,11 @@ export function parseKeystore(raw: unknown): KeystoreFile {
   const kdf = String(cryptoBlock.kdf ?? "");
   if (!SUPPORTED_KDFS.has(kdf)) {
     throw new KeystoreValidationError(`unsupported kdf: ${kdf || "<empty>"}`);
+  }
+  const cipherparams = cryptoBlock.cipherparams;
+  if (!isRecord(cipherparams)) {
+    throw new KeystoreValidationError("cipherparams section is missing");
+  }
+  const kdfparams = cryptoBlock.kdfparams;
+  if (!isRecord(kdfparams)) {
+    throw new KeystoreValidationError("kdfparams section is missing");
