@@ -74,3 +74,12 @@ export function parseKeystore(raw: unknown): KeystoreFile {
   const kdfparams = cryptoBlock.kdfparams;
   if (!isRecord(kdfparams)) {
     throw new KeystoreValidationError("kdfparams section is missing");
+  }
+  const iv = requireHex(cipherparams.iv, "cipherparams.iv");
+  if (iv.length !== 32) {
+    throw new KeystoreValidationError("cipherparams.iv must be 16 bytes");
+  }
+  const ciphertext = requireHex(cryptoBlock.ciphertext, "ciphertext");
+  if (ciphertext.length !== 64) {
+    throw new KeystoreValidationError("ciphertext must be 32 bytes");
+  }
