@@ -107,3 +107,11 @@ function parseFlags(argv: string[]): CliFlags {
         break;
       case "--scrypt-p":
         flags.scryptP = parseInteger(next(), "--scrypt-p");
+        break;
+      case "--pbkdf2-c":
+        flags.pbkdf2C = parseInteger(next(), "--pbkdf2-c");
+        break;
+      case "--help":
+      case "-h":
+        flags.help = true;
+        break;
