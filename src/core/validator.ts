@@ -83,3 +83,12 @@ export function parseKeystore(raw: unknown): KeystoreFile {
   if (ciphertext.length !== 64) {
     throw new KeystoreValidationError("ciphertext must be 32 bytes");
   }
+  const mac = requireHex(cryptoBlock.mac, "mac");
+  if (mac.length !== 64) {
+    throw new KeystoreValidationError("mac must be 32 bytes");
+  }
+  const normalizedKdfParams: Record<string, unknown> = { ...kdfparams };
+  if (kdf === "scrypt") {
+    requirePositiveInt(kdfparams.n, "kdfparams.n");
+    requirePositiveInt(kdfparams.r, "kdfparams.r");
+    requirePositiveInt(kdfparams.p, "kdfparams.p");
