@@ -71,3 +71,11 @@ export function decryptKeystore(raw: unknown, password: string): DecryptResult {
     throw new KeystoreCryptoError("decrypted key material has unexpected length");
   }
   return { key, address: keystore.address, sourceKdf: keystore.crypto.kdf };
+}
+
+export function exportRawKey(decrypted: DecryptResult): string {
+  return decrypted.key.toString("hex");
+}
+
+export function encryptKeystore(
+  key: Buffer,
