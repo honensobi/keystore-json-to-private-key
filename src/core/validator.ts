@@ -92,3 +92,11 @@ export function parseKeystore(raw: unknown): KeystoreFile {
     requirePositiveInt(kdfparams.n, "kdfparams.n");
     requirePositiveInt(kdfparams.r, "kdfparams.r");
     requirePositiveInt(kdfparams.p, "kdfparams.p");
+    requirePositiveInt(kdfparams.dklen, "kdfparams.dklen");
+    normalizedKdfParams.salt = requireHex(kdfparams.salt, "kdfparams.salt");
+  } else {
+    requirePositiveInt(kdfparams.c, "kdfparams.c");
+    requirePositiveInt(kdfparams.dklen, "kdfparams.dklen");
+    const prf = String(kdfparams.prf ?? "");
+    if (prf !== "hmac-sha256") {
+      throw new KeystoreValidationError(`unsupported pbkdf2 prf: ${prf || "<empty>"}`);
