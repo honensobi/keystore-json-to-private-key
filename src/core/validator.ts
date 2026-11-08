@@ -100,3 +100,11 @@ export function parseKeystore(raw: unknown): KeystoreFile {
     const prf = String(kdfparams.prf ?? "");
     if (prf !== "hmac-sha256") {
       throw new KeystoreValidationError(`unsupported pbkdf2 prf: ${prf || "<empty>"}`);
+    }
+    normalizedKdfParams.salt = requireHex(kdfparams.salt, "kdfparams.salt");
+  }
+  return {
+    version: 3,
+    id: raw.id,
+    address: typeof raw.address === "string" ? raw.address.toLowerCase() : undefined,
+    crypto: {
