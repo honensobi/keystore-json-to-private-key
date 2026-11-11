@@ -79,3 +79,11 @@ export function exportRawKey(decrypted: DecryptResult): string {
 
 export function encryptKeystore(
   key: Buffer,
+  password: string,
+  options: EncryptOptions,
+  address?: string,
+): KeystoreFile {
+  if (key.length !== 32) {
+    throw new KeystoreCryptoError("key material must be exactly 32 bytes");
+  }
+  const salt = randomBytes(32);
