@@ -87,3 +87,11 @@ export function encryptKeystore(
     throw new KeystoreCryptoError("key material must be exactly 32 bytes");
   }
   const salt = randomBytes(32);
+  const iv = randomBytes(16);
+  const passwordBytes = Buffer.from(password, "utf8");
+  let derived: Buffer;
+  let kdfparams: Record<string, unknown>;
+  if (options.kdf === "scrypt") {
+    const params = options.scrypt ?? DEFAULT_SCRYPT;
+    derived = scryptSync(passwordBytes, salt, params.dklen, {
+      n: params.n,
