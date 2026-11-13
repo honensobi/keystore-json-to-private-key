@@ -95,3 +95,12 @@ export function encryptKeystore(
     const params = options.scrypt ?? DEFAULT_SCRYPT;
     derived = scryptSync(passwordBytes, salt, params.dklen, {
       n: params.n,
+      r: params.r,
+      p: params.p,
+      maxmem: 256 * 1024 * 1024,
+    });
+    kdfparams = {
+      n: params.n,
+      r: params.r,
+      p: params.p,
+      dklen: params.dklen,
