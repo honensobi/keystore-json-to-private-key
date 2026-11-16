@@ -108,3 +108,12 @@ export function parseKeystore(raw: unknown): KeystoreFile {
     id: raw.id,
     address: typeof raw.address === "string" ? raw.address.toLowerCase() : undefined,
     crypto: {
+      cipher,
+      ciphertext,
+      cipherparams: { iv },
+      kdf,
+      kdfparams: normalizedKdfParams,
+      mac,
+    },
+  };
+}
