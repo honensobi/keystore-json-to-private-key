@@ -115,3 +115,11 @@ function parseFlags(argv: string[]): CliFlags {
       case "-h":
         flags.help = true;
         break;
+      default:
+        throw new Error(`unknown option: ${arg}`);
+    }
+  }
+  return flags;
+}
+
+function buildEncryptOptions(flags: CliFlags): EncryptOptions {
