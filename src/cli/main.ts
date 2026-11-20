@@ -123,3 +123,12 @@ function parseFlags(argv: string[]): CliFlags {
 }
 
 function buildEncryptOptions(flags: CliFlags): EncryptOptions {
+  if (flags.kdf === "pbkdf2") {
+    return { kdf: "pbkdf2", pbkdf2: { c: flags.pbkdf2C, dklen: 32 } };
+  }
+  return {
+    kdf: "scrypt",
+    scrypt: { n: flags.scryptN, r: flags.scryptR, p: flags.scryptP, dklen: 32 },
+  };
+}
+
