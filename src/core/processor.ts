@@ -104,3 +104,11 @@ export function encryptKeystore(
       r: params.r,
       p: params.p,
       dklen: params.dklen,
+      salt: salt.toString("hex"),
+    };
+  } else {
+    const params = options.pbkdf2 ?? DEFAULT_PBKDF2;
+    derived = pbkdf2Sync(passwordBytes, salt, params.c, params.dklen, "sha256");
+    kdfparams = {
+      c: params.c,
+      dklen: params.dklen,
