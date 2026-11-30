@@ -112,3 +112,11 @@ export function encryptKeystore(
     kdfparams = {
       c: params.c,
       dklen: params.dklen,
+      prf: "hmac-sha256",
+      salt: salt.toString("hex"),
+    };
+  }
+  const cipher = createCipheriv("aes-128-ctr", derived.subarray(0, 16), iv);
+  const ciphertext = Buffer.concat([cipher.update(key), cipher.final()]);
+  const mac = computeMac(derived, ciphertext);
+  const document: KeystoreFile = {
