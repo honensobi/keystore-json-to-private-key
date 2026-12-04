@@ -132,3 +132,11 @@ function buildEncryptOptions(flags: CliFlags): EncryptOptions {
   };
 }
 
+function run(argv: string[]): number {
+  const flags = parseFlags(argv);
+  if (flags.help) {
+    process.stdout.write(`${USAGE}\n`);
+    return 0;
+  }
+  if (!flags.input) {
+    throw new Error("--input is required");
