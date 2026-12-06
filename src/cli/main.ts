@@ -140,3 +140,12 @@ function run(argv: string[]): number {
   }
   if (!flags.input) {
     throw new Error("--input is required");
+  }
+  if (!flags.password) {
+    throw new Error("--password is required");
+  }
+  if (!flags.rawKey && !flags.reencrypt) {
+    throw new Error("choose at least one of --raw-key or --reencrypt");
+  }
+  const sourcePath = resolve(flags.input);
+  const document: unknown = JSON.parse(readFileSync(sourcePath, "utf8"));
