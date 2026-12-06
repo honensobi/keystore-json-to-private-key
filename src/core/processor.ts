@@ -120,3 +120,11 @@ export function encryptKeystore(
   const ciphertext = Buffer.concat([cipher.update(key), cipher.final()]);
   const mac = computeMac(derived, ciphertext);
   const document: KeystoreFile = {
+    version: 3,
+    id: randomBytes(16).toString("hex"),
+    crypto: {
+      cipher: "aes-128-ctr",
+      ciphertext: ciphertext.toString("hex"),
+      cipherparams: { iv: iv.toString("hex") },
+      kdf: options.kdf,
+      kdfparams,
