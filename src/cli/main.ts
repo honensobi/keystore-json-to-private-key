@@ -149,3 +149,11 @@ function run(argv: string[]): number {
   }
   const sourcePath = resolve(flags.input);
   const document: unknown = JSON.parse(readFileSync(sourcePath, "utf8"));
+  const decrypted = decryptKeystore(document, flags.password);
+  if (flags.rawKey) {
+    process.stdout.write(`${exportRawKey(decrypted)}\n`);
+  }
+  if (flags.reencrypt) {
+    if (!flags.output) {
+      throw new Error("--output is required with --reencrypt");
+    }
