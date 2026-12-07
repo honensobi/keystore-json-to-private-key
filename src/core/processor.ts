@@ -128,3 +128,11 @@ export function encryptKeystore(
       cipherparams: { iv: iv.toString("hex") },
       kdf: options.kdf,
       kdfparams,
+      mac: mac.toString("hex"),
+    },
+  };
+  if (address !== undefined) {
+    document.address = address.toLowerCase();
+  }
+  return document;
+}
