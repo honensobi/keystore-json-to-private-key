@@ -157,3 +157,11 @@ function run(argv: string[]): number {
     if (!flags.output) {
       throw new Error("--output is required with --reencrypt");
     }
+    const nextPassword = flags.newPassword ?? flags.password;
+    const reencrypted = encryptKeystore(
+      decrypted.key,
+      nextPassword,
+      buildEncryptOptions(flags),
+      decrypted.address,
+    );
+    writeFileSync(resolve(flags.output), `${JSON.stringify(reencrypted, null, 2)}\n`, "utf8");
