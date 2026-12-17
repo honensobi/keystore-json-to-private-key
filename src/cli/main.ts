@@ -165,3 +165,12 @@ function run(argv: string[]): number {
       decrypted.address,
     );
     writeFileSync(resolve(flags.output), `${JSON.stringify(reencrypted, null, 2)}\n`, "utf8");
+    process.stderr.write(`wrote ${flags.kdf} keystore to ${flags.output}\n`);
+  }
+  return 0;
+}
+
+try {
+  process.exitCode = run(process.argv.slice(2));
+} catch (error) {
+  if (error instanceof KeystoreValidationError || error instanceof KeystoreCryptoError) {
