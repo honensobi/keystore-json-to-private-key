@@ -174,3 +174,11 @@ try {
   process.exitCode = run(process.argv.slice(2));
 } catch (error) {
   if (error instanceof KeystoreValidationError || error instanceof KeystoreCryptoError) {
+    process.stderr.write(`error: ${error.message}\n`);
+  } else if (error instanceof Error) {
+    process.stderr.write(`error: ${error.message}\n`);
+  } else {
+    process.stderr.write("error: unexpected failure\n");
+  }
+  process.exitCode = 1;
+}
